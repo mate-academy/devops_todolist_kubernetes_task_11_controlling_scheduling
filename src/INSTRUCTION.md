@@ -34,17 +34,29 @@ kubectl get statefulset -n mysql
 kubectl get pods -n mysql -o wide
 ```
 
+Expected results:
+
+- MySQL pods run only on nodes labeled `app=mysql`.
+- MySQL pods have the `app=mysql:NoSchedule` toleration.
+- MySQL replicas are scheduled on different nodes.
+- 
 ## 6. Verify ToDo application Deployment
 ```
 kubectl get deployments -n todoapp
 kubectl get pods -n todoapp -o wide
 ```
-
+Expected results:
+- Node Affinity prefers nodes labeled `app=todoapp`.
+- This preference is not mandatory. Pods may be
+  scheduled on other eligible nodes.
+- Application replicas are scheduled on different nodes.
 
 ## 7. Verify all Kubernetes resources
 ```
 kubectl get pods -A -o wide
 ```
-Check that all required application and database
-pods are running and that the scheduling rules
-are working as expected.
+Compare the NODE column for MySQL and ToDo replicas
+within each application.
+Replicas covered by required Pod Anti-Affinity must
+run on different nodes. If there are not enough
+eligible nodes, additional replicas remain Pending.
