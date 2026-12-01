@@ -1,6 +1,7 @@
 #!/bin/bash
 
-kubectl get pods -A -o wide #my command
+kubectl get nodes --show-labels
+kubectl describe nodes
 kubectl taint nodes -l app=mysql app=mysql:NoSchedule
 
 kubectl apply -f .infrastructure/mysql/ns.yml

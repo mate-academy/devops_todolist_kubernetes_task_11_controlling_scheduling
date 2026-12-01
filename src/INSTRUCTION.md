@@ -32,6 +32,8 @@ Verify that both MySQL nodes have the following taint:
 ```
 kubectl get statefulset -n mysql
 kubectl get pods -n mysql -o wide
+kubectl get statefulset mysql -n mysql -o yaml
+kubectl get deployment todoapp -n todoapp -o yaml
 ```
 
 Expected results:
