@@ -1,10 +1,20 @@
 #!/bin/bash
+set -e
+
+# Create the cluster
+kind create cluster --config cluster.yml
+
+# Taint MySQL nodes so only pods with a matching toleration can run there
+kubectl taint nodes -l app=mysql app=mysql:NoSchedule --overwrite
+
+# MySQL
 kubectl apply -f .infrastructure/mysql/ns.yml
 kubectl apply -f .infrastructure/mysql/configMap.yml
 kubectl apply -f .infrastructure/mysql/secret.yml
 kubectl apply -f .infrastructure/mysql/service.yml
 kubectl apply -f .infrastructure/mysql/statefulSet.yml
 
+# ToDo app
 kubectl apply -f .infrastructure/app/ns.yml
 kubectl apply -f .infrastructure/app/pv.yml
 kubectl apply -f .infrastructure/app/pvc.yml
