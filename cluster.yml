@@ -42,37 +42,43 @@ nodes:
   - containerPort: 443
     hostPort: 443
     protocol: TCP
-# the two workers
+# ----------- worker nodes start
+#  1 mysql
 - role: worker
   extraMounts:
     - hostPath: /tmp
       containerPath: /data
   labels:
     app: mysql
+#  2 mysql
 - role: worker
   extraMounts:
     - hostPath: /tmp
       containerPath: /data
   labels:
     app: mysql
+#  3 todoapp
 - role: worker
   extraMounts:
     - hostPath: /tmp
       containerPath: /data
   labels:
     app: todoapp
+#  4 todoapp
 - role: worker
   extraMounts:
     - hostPath: /tmp
       containerPath: /data
   labels:
     app: todoapp
+#  5 todoapp
 - role: worker
   extraMounts:
     - hostPath: /tmp
       containerPath: /data
   labels:
     app: todoapp
+#  6 no labels
 - role: worker
   extraMounts:
     - hostPath: /tmp
