@@ -80,9 +80,10 @@ Expected: `mysql-0` and `mysql-1` running on different nodes with label `app=mys
 Verify each MySQL pod is on a node with `app=mysql` label:
 ```bash
 kubectl get pod mysql-0 -n mysql -o jsonpath='{.spec.nodeName}' | xargs kubectl get node -o jsonpath='{.metadata.labels.app}'
+kubectl get pod mysql-1 -n mysql -o jsonpath='{.spec.nodeName}' | xargs kubectl get node -o jsonpath='{.metadata.labels.app}'
 ```
 
-Expected: `mysql`
+Expected: `mysql` for both pods
 
 ## Validate Todoapp Deployment
 
@@ -91,7 +92,7 @@ Check todoapp pods are running on correct nodes:
 kubectl get pods -n todoapp -o wide
 ```
 
-Expected: todoapp pods running on nodes with label `app=todoapp`.
+Expected: todoapp pods running on nodes with label `app=todoapp`. Each replica must be on a **different** node — verify that the `NODE` column shows different node names for each pod (Pod Anti-Affinity requirement).
 
 Verify affinity rules are applied:
 ```bash
