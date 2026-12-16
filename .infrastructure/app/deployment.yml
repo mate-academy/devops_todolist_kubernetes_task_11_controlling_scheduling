@@ -92,15 +92,15 @@ spec:
         configMap:
           name: app-config
       nodeAffinity:
-        requiredDuringSchedulingIgnoredDuringExecution:
+        preferredDuringSchedulingIgnoredDuringExecution:
           nodeSelectorTerms:
             - matchExpressions:
-              - key: "app"
+              - key: app
                 operator: In
                 values:
                   - todoapp
       podAntiAffinity:
-        PreferedDuringSchedulingIgnoredDuringExecution:
+        requiredDuringSchedulingIgnoredDuringExecution:
           - labelSelector:
               matchExpressions:
                 - key: app

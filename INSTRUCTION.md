@@ -19,13 +19,12 @@ The Deployment should contain the following configuration under `spec.template.s
 affinity:
   nodeAffinity:
     preferredDuringSchedulingIgnoredDuringExecution:
-      - weight: 100
-        preference:
-          matchExpressions:
-            - key: app
-              operator: In
-              values:
-                - todoapp
+      nodeSelectorTerms:
+        - matchExpressions:
+          - key: app
+            operator: In
+            values:
+              - todoapp
 
   podAntiAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
@@ -90,10 +89,10 @@ kubectl get nodes -L app
 Example:
 
 ```text
-NAME                  STATUS   ROLES           APP
-mysql-lab-control-plane Ready   control-plane   <none>
-mysql-lab-worker       Ready    <none>          todoapp
-mysql-lab-worker2      Ready    <none>          todoapp
+NAME                    STATUS   ROLES           APP
+mysql-lab-control-plane Ready    control-plane   <none>
+mysql-lab-worker        Ready    <none>          todoapp
+mysql-lab-worker2       Ready    <none>          todoapp
 ```
 
 Actual node names depend on your Kind configuration.
