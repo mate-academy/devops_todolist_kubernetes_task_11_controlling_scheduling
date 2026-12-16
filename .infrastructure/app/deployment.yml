@@ -91,14 +91,16 @@ spec:
       - name: app-config-volume
         configMap:
           name: app-config
-      nodeAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          nodeSelectorTerms:
-            - matchExpressions:
-              - key: app
-                operator: In
-                values:
-                  - todoapp
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                    - todoapp
       podAntiAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
           - labelSelector:
@@ -106,5 +108,5 @@ spec:
                 - key: app
                   operator: In
                   values: 
-                    - mysql
+                    - todoapp
             topologyKey: kubernetes.io/hostname
