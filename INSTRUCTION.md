@@ -5,7 +5,6 @@ Run all commands from the root of the repository.
 ## 1. Create the cluster and deploy the project
 
 ```bash
-kind create cluster --config cluster.yml
 bash bootstrap.sh
 ```
 

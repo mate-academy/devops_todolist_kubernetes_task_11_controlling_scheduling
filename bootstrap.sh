@@ -1,4 +1,6 @@
 #!/bin/bash
+# Create kind cluster
+kind create cluster --config cluster.yml
 # Taint MySQL nodes
 kubectl taint nodes -l app=mysql app=mysql:NoSchedule --overwrite
 kubectl apply -f .infrastructure/mysql/ns.yml
